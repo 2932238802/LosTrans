@@ -1,5 +1,5 @@
 
-use crate::{constants::Language};
+use crate::{constants::Language, tool::rand_tool};
 use std::env;
 use reqwest::Client;
 use md5;
@@ -26,8 +26,8 @@ pub async fn bd_service(text :String , from : Language, to :Language)-> Result<S
     });
 
     // 之后 完善这个 
-    let salt = "65478"; 
-    
+    let salt = rand_tool::rand_bd_salt(); 
+
     let sign_str = format!("{}{}{}{}", api_id, text, salt, api_secret);
     let sign = format!("{:x}", md5::compute(sign_str));
 
@@ -36,12 +36,14 @@ pub async fn bd_service(text :String , from : Language, to :Language)-> Result<S
         ("from", from.as_str()),
         ("to", to.as_str()),
         ("appid", api_id.as_str()),
-        ("salt", salt),
+        ("salt", &salt),
         ("sign", sign.as_str()),
     ];
 
     let client = Client::new();
 
+    // 调用 .form(&params)
+    // 自动 设置 application/x-www-form-urlencoded
     let response = client.post(api_url).form(&params).send().await.map_err(|e| e.to_string())?;
 
     let res_body : BaiduResponse = response.json().await.map_err(|e| {
