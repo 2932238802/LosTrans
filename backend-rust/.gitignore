@@ -1,0 +1,14 @@
+/target/
+**/*.rs.bk
+.env
+.env.production
+.env.local
+.env.development
+*.pdb
+*.d
+*.so
+*.dylib
+*.dll
+*.exe
+*.tmp
+*.temp
