@@ -4,8 +4,12 @@ use axum::Json;
 use crate::model::request;
 use crate::model::response;
 use crate::service::bd_api_service;
+use crate::AppState; 
 
-pub async fn bd_trans_handle(Json(req):Json<request::TranslationRequest>) -> Json<response::TranslationResponse>
+use axum::extract::State; 
+
+// 处理 百度的 翻译的请求
+pub async fn bd_trans_handle(State(state) :State<AppState>, Json(req):Json<request::TranslationRequest>) -> Json<response::TranslationResponse>
 {
     let res = bd_api_service::bd_service(
         req.text,

@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: lostrans-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis-data:/data
+  lostrans-backend:
+    build:
+      context: ./backend-rust
+      dockerfile: Dockerfile
+    container_name: lostrans-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend-rust/data:/app/data
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - DATABASE_URL=sqlite:///app/data/lostrans.db
+      - RUST_LOG=info
+      - API_URL=https://fanyi-api.baidu.com/api/trans/vip/translate
+      - API_ID=20251105002491626
+      - API_SECRET=WAlmxIahPOYvd8APj6_b
+      - API_KEY=zjcy_d5pi1ak7jonrr0o5vlk0
+      - EMAIL=19857198709@163.com
+      - EMAIL_CODE=QKgdhRWfr9XGGnqM
+      - JWT_KEY=kfxMK04PLk
+    depends_on:
+      - redis
+    restart: always

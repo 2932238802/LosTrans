@@ -4,6 +4,8 @@ use std::env;
 use reqwest::Client;
 use md5;
 use crate::model::bd_response::BaiduResponse;
+
+
 /// 调用 百度 api
 /// text 就是 传入要翻译的数据
 /// from 就是 要 翻译的语言

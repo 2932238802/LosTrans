@@ -1,5 +1,8 @@
 use serde::Deserialize;
 
+
+////////////////////////////////////////
+/// 百度翻译的 结果
 #[derive(Deserialize, Debug)]
 pub struct BaiduResult {
     pub src: String,
@@ -15,3 +18,6 @@ pub struct BaiduResponse {
     pub error_code: Option<serde_json::Value>, 
     pub error_msg: Option<String>,
 }
+////////////////////////////////////////
+
+
